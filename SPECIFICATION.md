@@ -13,6 +13,10 @@ Unlike the local starter, the hosted service cannot depend on a pre-authenticate
 
 The initial release is a single-user-at-a-time-per-operation service with multi-user account isolation. It is not a public shell, code-hosting service, or preview hosting platform. It must not expose a port publicly or execute a mutating command without a user-visible approval step.
 
+### Current implementation status
+
+The repository includes a development-only Streamable HTTP spike with a static bearer and one configured GitHub token, plus read-only account/Codespaces tools. It is intentionally blocked from production startup. Production OAuth, multi-user persistence, lifecycle API tools on the remote transport, and a verified remote command adapter are not implemented yet. Do not interpret the dev spike as a hosted-ready service.
+
 ## 2. Product goals
 
 ### 2.1 Goals

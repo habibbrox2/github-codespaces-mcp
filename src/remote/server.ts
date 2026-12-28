@@ -231,7 +231,7 @@ export function createRemoteHttpServer(options: RemoteServerOptions): Server {
     );
   }
 
-  return createServer((req, res) => {
+  const server = createServer((req, res) => {
     const path = new URL(req.url ?? "/", "http://localhost").pathname;
     if (path === "/healthz" && req.method === "GET") {
       sendJson(res, 200, { status: "ok" });
@@ -247,5 +247,8 @@ export function createRemoteHttpServer(options: RemoteServerOptions): Server {
     }
     void handleMcpRequest(req, res, options);
   });
+  server.requestTimeout = 20_000;
+  server.headersTimeout = 10_000;
+  return server;
 }
 

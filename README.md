@@ -4,6 +4,18 @@ A local TypeScript MCP server for inspecting Codespaces, running commands over `
 
 The remote multi-user target architecture, requirements, flows, tool contracts, security model, and phased rollout are documented in [SPECIFICATION.md](SPECIFICATION.md). A ready-to-use coding-agent prompt is in [AI_IMPLEMENTATION_PROMPT.md](AI_IMPLEMENTATION_PROMPT.md).
 
+## Remote HTTP development spike
+
+An initial **development-only** Streamable HTTP endpoint is available separately from the local stdio server. It currently offers `github_auth_status`, `list_codespaces`, and `get_codespace`.
+
+```sh
+MCP_DEV_BEARER_TOKEN='a-long-random-local-only-secret' \
+GITHUB_TOKEN='your-development-github-token' \
+npm run start:remote:dev
+```
+
+The MCP endpoint is `http://127.0.0.1:3000/mcp`; health checks are `/healthz` and `/readyz`. Send the development bearer in the `Authorization: Bearer ...` header. Do not deploy this mode or use a real user's token on a shared host: it has one static development credential and is not a multi-user OAuth implementation. The process refuses to start in production mode. The hosted service remains blocked on implementing production OAuth/token storage and proving a Codespaces command-execution adapter.
+
 ## Requirements
 
 - Node.js 20 or newer
